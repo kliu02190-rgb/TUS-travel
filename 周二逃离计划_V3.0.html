@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d292d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>周二逃离计划 V3.0</title>
+<style>
+:root{
+  --bg:#f3f6f4;--card:#fff;--ink:#102d31;--muted:#748386;--green:#28675c;--soft:#e3efeb;
+  --dark:#0d292d;--gold:#b88948;--line:#e7edeb;--danger:#b85c4a;--sky:#4a7c8a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:96px;position:relative}
+.hero{padding:40px 20px 22px;background:linear-gradient(145deg,#09262b,#28675c);color:#fff;border-radius:0 0 30px 30px}
+.ey{font-size:11px;letter-spacing:2.2px;opacity:.7}
+.hero h1{font-size:28px;margin:8px 0 6px;letter-spacing:.3px}
+.hero p{font-size:13px;line-height:1.75;opacity:.86;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:6px 10px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff24;font-size:11px}
+.chip.on{background:#fff;color:var(--dark);border-color:#fff}
+.content{padding:16px}
+.page{display:none}.page.active{display:block}
+.section{margin:16px 0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.head h2{font-size:18px;margin:0}
+.muted{font-size:11px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 5px 20px #102d3108}
+.route{cursor:pointer;transition:transform .15s ease}
+.route:active{transform:scale(.99)}
+.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--green);font-size:10px;margin:0 5px 6px 0}
+.tag.gold{background:#f8efdf;color:#8a6230}
+.tag.sky{background:#e7f2f4;color:var(--sky)}
+.route h3{font-size:18px;margin:6px 0 6px}
+.small, .route p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.meta span{padding:6px 9px;background:#f5f7f6;border-radius:9px;font-size:11px}
+.btn{border:0;background:var(--dark);color:#fff;padding:10px 13px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.secondary{background:var(--soft);color:var(--green)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.danger{background:#f8e9e6;color:var(--danger)}
+.btn.block{width:100%;margin-top:8px}
+.btn.rowbtn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{font-size:20px;display:block;margin-bottom:2px}
+.stat span{font-size:11px;color:var(--muted)}
+.timeline{border-left:2px solid #dbe9e5;margin:14px 0 0 7px;padding-left:18px}
+.time{position:relative;margin-bottom:18px}
+.time:before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #e5f0ed}
+.time b{font-size:12px}
+.time p{font-size:12px;color:var(--muted);line-height:1.65;margin:5px 0 0}
+.check{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:flex-start}
+.check:last-child{border:0}
+.check input{accent-color:var(--green);margin-top:2px}
+.bar{height:8px;background:#edf1ef;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;width:0;transition:width .35s ease}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.tabs button{white-space:nowrap;flex-shrink:0}
+.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(15px);border-top:1px solid var(--line)}
+.nav{background:none!important;color:#718083!important;padding:4px;font-size:10px!important;font-weight:500}
+.nav span{display:block;font-size:18px;margin-bottom:2px}
+.nav.active{color:var(--green)!important;font-weight:800}
+.detailTop{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.back{background:var(--soft);color:var(--green)}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:13px;line-height:1.6;background:#fafcfa;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.progress{font-size:11px;color:var(--muted);margin-top:7px}
+.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#102d31;color:#fff;padding:9px 14px;border-radius:99px;font-size:11px;opacity:0;pointer-events:none;z-index:40;transition:opacity .2s}
+.toast.show{opacity:1}
+.month{font-size:12px;font-weight:800;margin:16px 0 8px;color:var(--green)}
+.week{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.week .left b{font-size:13px}
+.badge{font-size:10px;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--green)}
+.badge.wait{background:#f3f3f3;color:#8a9190}
+.badge.done{background:#e8f6e9;color:#2d6a3e}
+.search{margin-bottom:12px}
+.energy{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 4px}
+.energy button{padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px;line-height:1.4}
+.energy button b{display:block;font-size:16px;margin-bottom:4px}
+.energy button.on{border-color:var(--green);background:var(--soft);color:var(--green);font-weight:700}
+.list-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.list-item:last-child{border:0}
+.modal{position:fixed;inset:0;background:#102d3199;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{width:min(480px,100%);background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h3{margin:4px 0 12px;font-size:18px}
+.field{margin:10px 0}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}
+.dice{text-align:center;padding:8px 0}
+.dice .big{font-size:22px;margin:8px 0}
+.note{background:#f7faf8;border-radius:14px;padding:12px;font-size:12px;line-height:1.7;color:#355}
+.kv{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px;line-height:1.7}
+.fab{position:fixed;right:calc(50% - 228px);bottom:108px;z-index:18;width:46px;height:46px;border-radius:16px;border:0;background:var(--dark);color:#fff;font-size:22px;box-shadow:0 8px 20px #102d3130}
+@media (max-width:480px){.fab{right:16px}}
+.shot-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shot-card,.pack-item{position:relative;border:1px solid var(--line);border-radius:16px;padding:12px 10px 10px;background:#f7faf8;text-align:left;cursor:pointer;color:inherit}
+.shot-card{min-height:96px}
+.shot-card .ico{font-size:22px;display:block;margin-bottom:6px}
+.shot-card b,.pack-item b{font-size:12px;display:block;line-height:1.35;font-weight:700}
+.shot-card .tip,.pack-item .tip{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45}
+.shot-card .tick,.pack-item .tick{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;border:1.5px solid #c5d4cf;background:#fff}
+.shot-card.on,.pack-item.on{background:var(--soft);border-color:#b7d2cb}
+.shot-card.on .tick,.pack-item.on .tick{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 3px #fff}
+.pack-zone{margin-top:14px}
+.pack-zone:first-of-type{margin-top:8px}
+.pack-zone h4{font-size:11px;letter-spacing:.4px;margin:0 0 4px;color:var(--green)}
+.pack-zone .sub{font-size:10px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pack-item{display:flex;align-items:flex-start;gap:8px;min-height:64px;padding:10px 28px 10px 10px}
+.pack-item .ico{font-size:18px;line-height:1.2}
+.tesla-card{background:linear-gradient(180deg,#f6fbf9,#fff);border-color:#d5e6e1}
+.group-mini{font-size:9px;color:var(--muted);letter-spacing:.4px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.feat span{font-size:10px;padding:5px 8px;border-radius:99px;background:#eef6f3;color:var(--green)}
+.scene{display:flex;gap:12px;margin:0 0 16px}
+.scene .n{flex:0 0 36px;height:36px;border-radius:12px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.scene .body b{display:block;font-size:14px;margin-bottom:4px}
+.scene .body p{margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.sales-card{background:linear-gradient(145deg,#0d292d,#28675c);color:#fff;border:0}
+.sales-card .small,.sales-card .hint{color:#ffffffb8}
+.sales-card input,.sales-card textarea{background:#ffffff14;border-color:#ffffff28;color:#fff}
+.sales-card label{color:#ffffff99}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="ey">TUESDAY ESCAPE · V3.0</div>
+    <h1>周二逃离计划</h1>
+    <p id="heroText">每周只休一天，也可以认真去看看世界。路线自己定，节奏自己选。</p>
+    <div class="chips" id="heroChips"></div>
+  </header>
+
+  <main class="content">
+    <section id="home" class="page active"></section>
+    <section id="explore" class="page"></section>
+    <section id="detail" class="page"></section>
+    <section id="create" class="page"></section>
+    <section id="ledger" class="page"></section>
+    <section id="charm" class="page"></section>
+    <section id="weeks" class="page"></section>
+  </main>
+
+  <nav class="bottom">
+    <button class="nav active" data-page="home"><span>⌂</span>首页</button>
+    <button class="nav" data-page="explore"><span>🗺️</span>发现</button>
+    <button class="nav" data-page="charm"><span>⚠</span>注意</button>
+    <button class="nav" data-page="create"><span>✎</span>创作</button>
+    <button class="nav" data-page="ledger"><span>¥</span>账本</button>
+    <button class="nav" data-page="weeks"><span>☷</span>52周</button>
+  </nav>
+  <div id="toast" class="toast">已复制</div>
+  <div id="modal" class="modal"></div>
+</div>
+
+<script>
+const KEY = "tuesday-escape-v3";
+const VIBES = ["海岛","山林","湖景","湿地","古镇","咖啡","日出","日落","出片","疗愈"];
+const BUILTIN = [
+  {id:"mamu",name:"舟山 · 马目山",place:"舟山",tags:["海岛","日出","出片"],drive:4.2,km:280,energy:"充实",season:[3,4,5,6,9,10,11],
+    intro:"账号开篇可以走这条：周一晚出发，把周二清晨交给海边日出。山路、海风、车停在高处，画面天然成立。",
+    highlight:"第一眼看见海的时候不要急着拍，先停半分钟。",
+    budget:"充电、过桥、停车、吃饭、咖啡分开记，尽量压在 500 内。特斯拉电费通常比油车低一截。",
+    planB:"起雾或大风就改拍海岸公路、渔村早餐和港口咖啡，不硬等日出。",
+    safety:"桥上别疲劳驾驶；山路停车只停正规点；风大时远离崖边。",
+    food:["沈家门或定海吃一顿海鲜简餐","别为了拍而空腹赶路"],
+    coffee:["找能看见海或港口的位置","先问营业时间，海岛店周二可能休息"],
+    packing:["防风外套","充电宝","水","薄围巾","墨镜"],
+    timeline:[["周一晚","下班出发","确认天气、过桥和睡眠。累了就近找地方睡，别硬赶。"],["凌晨/清晨","抵达山周边","按日出倒推，预留停车和步行。"],["日出","核心机位","车+海+人物背影，先视频后照片。"],["上午","海岸慢逛","渔村、山路、第一杯咖啡。"],["下午","补素材或返程","状态好再留一间景观咖啡，傍晚务必往回开。"]],
+    shots:["夜间出发","车内导航","看见海","马目山大景","人物背影","咖啡馆","返程车灯"],
+    costHint:{充电:90,过路停车:80,餐饮:120,咖啡:70,其他:50}},
+  {id:"anji",name:"安吉 · 竹海",place:"湖州安吉",tags:["山林","疗愈","咖啡"],drive:2.8,km:220,energy:"适中",season:[4,5,6,7,8,9,10],
+    intro:"把节奏放慢。竹林、溪水和一间山野咖啡，刚好把城市声音关掉。",
+    highlight:"与其追网红点，不如找一段能独自走二十分钟的竹径。",
+    budget:"午餐从简，把预算留给下午那杯咖啡和一次小体验。",
+    planB:"下雨就改竹海公路巡游、温泉或室内茶馆，拍雨打竹叶。",
+    safety:"山路湿滑慢行；莫进未开发小路；夏季带驱蚊。",
+    food:["乡镇面馆或农家菜","避免景区天价套餐"],
+    coffee:["山野窗景优先","拍杯子、窗和竹影即可"],
+    packing:["防滑鞋","薄外套","驱蚊","雨衣"],
+    timeline:[["周一晚","上海出发","可开到安吉住一晚，也可周二一早出发。"],["上午","竹海轻徒步","拍光影、脚步、风。"],["中午","当地简餐","记下真实价格。"],["下午","山野咖啡","窗景和环境是重点。"],["傍晚","返程","拍离开山里的最后一组。"]],
+    shots:["竹林光影","山路","溪水","脚步","咖啡窗景","人物","返程"],
+    costHint:{充电:70,过路停车:40,餐饮:100,咖啡:80,门票体验:80}},
+  {id:"xishan",name:"苏州 · 西山岛",place:"苏州吴中",tags:["湖景","日落","出片"],drive:2.3,km:120,energy:"适中",season:[3,4,5,6,9,10,11,8],
+    intro:"环岛公路、太湖和一场把太阳看完的傍晚。适合建立账号的固定视觉。",
+    highlight:"日落前 40 分钟就要占好机位，不要边开边找。",
+    budget:"停车、简餐、咖啡、充电分开记，以后西山线可复用。",
+    planB:"阴天改拍村落、果园、环岛公路和茶馆，一样出片。",
+    safety:"环岛别抢拍；夜间回城注意疲劳。",
+    food:["岛上农家菜或太湖鱼","水果季可买一点带回去"],
+    coffee:["湖景位优先","人或车入画，不要只拍杯子"],
+    packing:["薄外套","日落时会凉","充电宝"],
+    timeline:[["周一晚或周二早","出发","近，不必熬太晚。"],["上午","村落和湖岸","公路、人家、湖面。"],["中午","本地午餐","简单吃。"],["下午","湖边咖啡","人物+湖景。"],["日落","主线","完整看完再走。"]],
+    shots:["环岛公路","太湖远景","村落","咖啡馆","人物","日落","夜景"],
+    costHint:{充电:45,停车:30,餐饮:110,咖啡:70,其他:40}},
+  {id:"chongming",name:"崇明 · 西沙湿地",place:"上海崇明",tags:["湿地","疗愈","日落"],drive:1.8,km:80,energy:"轻松",season:[3,4,5,9,10,11],
+    intro:"上海自己的小岛。不想开太远时，西沙、明珠湖、农场咖啡足够过完一个周二。",
+    highlight:"风大天适合拍天空和长堤，不适合追鸟硬拍。",
+    budget:"过桥费+简餐+咖啡，很容易控在 300 出头。",
+    planB:"湿地闭园就去农场、森林公园或堡镇老街。",
+    safety:"观鸟别下泥滩；风大抓住帽子和三脚架。",
+    food:["崇明老白酒配农家菜点到为止","农场季节菜"],
+    coffee:["农场或森林附近的慢店"],
+    packing:["防风","驱蚊","长焦可选"],
+    timeline:[["上午","过桥入岛","别堵在桥上，早点走。"],["中午","湿地或明珠湖","走路比赶点重要。"],["下午","农场咖啡","拍田埂和天空。"],["傍晚","日落或返城","桥上会堵，预留时间。"]],
+    shots:["长堤","湿地","天空","自行车或步道","咖啡","日落"],
+    costHint:{充电过桥:50,门票:50,餐饮:90,咖啡:60,其他:20}},
+  {id:"nanbeihu",name:"海盐 · 南北湖",place:"嘉兴海盐",tags:["湖景","海岛","出片"],drive:1.7,km:110,energy:"轻松",season:[1,2,3,10,11,12],
+    intro:"山、湖、海挤在一个小地方。冬天清静，夏天看海，很适合半日到一日。",
+    highlight:"上山看海和湖同框，比在岸边来回跑更值。",
+    budget:"近，回家充电就行，可以把钱留给一顿海鲜或一间景观咖啡。",
+    planB:"景区人多就去海边公路、镇里老街和咖啡馆。",
+    safety:"山路窄，会车慢；崖边看海注意风。",
+    food:["海盐夜市或镇上海鲜简餐"],
+    coffee:["湖景或海景位"],
+    packing:["外套","舒适鞋"],
+    timeline:[["上午","抵达南北湖","先上高点看同框。"],["中午","镇里吃饭","记录价格。"],["下午","湖边或海边","二选一即可。"],["傍晚","返沪","很近，不必赶。"]],
+    shots:["山海同框","湖面","公路","人物","咖啡"],
+    costHint:{充电:35,门票停车:60,餐饮:100,咖啡:50,其他:20}},
+  {id:"moganshan",name:"德清 · 莫干山",place:"湖州德清",tags:["山林","咖啡","疗愈"],drive:2.6,km:200,energy:"适中",season:[4,5,6,7,8,9,10],
+    intro:"民国风别墅、竹林和山里咖啡。人多就走小路，人少就把时间交给一扇窗。",
+    highlight:"真正舒服的是下山后那杯咖啡，不是把所有步道走完。",
+    budget:"门票和餐饮容易超，提前定一个上限。",
+    planB:"下雨改拍民宿走廊、雾中竹林和室内咖啡，很有电影感。",
+    safety:"山路湿滑；周末外牌限行要提前查。",
+    food:["山里简餐或德清县城吃"],
+    coffee:["老别墅改的咖啡馆"],
+    packing:["防滑鞋","薄外套","现金备用"],
+    timeline:[["周一晚","开到德清","住一晚更从容。"],["上午","山上慢走","别墅、竹林、雾。"],["下午","山中咖啡","窗和走廊。"],["傍晚","下山返程","别拖到太晚。"]],
+    shots:["竹林","别墅","雾","窗景","咖啡","山路"],
+    costHint:{充电:65,门票:80,餐饮:120,咖啡:80,其他:40}},
+  {id:"yuantouzhu",name:"无锡 · 鼋头渚",place:"无锡滨湖",tags:["湖景","出片","日落"],drive:2.2,km:140,energy:"适中",season:[3,4],
+    intro:"春天樱花是主线，其他季节就当太湖漫步。周二比周末从容得多。",
+    highlight:"花期只拍花会很满，记得留人和湖的空镜。",
+    budget:"门票是大头，餐饮在景区外解决。",
+    planB:"人挤就去蠡湖、拈花湾外圈或太湖边公路。",
+    safety:"花期人多防丢；湖边风大。",
+    food:["景区外面馆或太湖船菜点几个"],
+    coffee:["湖滨商场或蠡湖附近"],
+    packing:["防晒","舒适鞋","浅色内搭更好拍"],
+    timeline:[["上午","入园","早到避开旅行团。"],["中午","园外吃","省预算。"],["下午","蠡湖或咖啡","换场景。"],["傍晚","太湖日落","能看就看。"]],
+    shots:["樱花或湖岸","太湖","人物","空镜","日落"],
+    costHint:{充电:45,门票:90,餐饮:100,咖啡:50,停车:20}},
+  {id:"nanxun",name:"湖州 · 南浔古镇",place:"湖州南浔",tags:["古镇","咖啡","疗愈"],drive:1.8,km:120,energy:"轻松",season:[3,4,5,10,11],
+    intro:"周二的古镇才值得去。少一点表演感，多一点水路、砖墙和慢店。",
+    highlight:"不要按攻略打卡十个点，选一条水路走完。",
+    budget:"门票可斟酌，重点花钱在一顿午饭和咖啡。",
+    planB:"人多就去镇外桑基鱼塘和乡野公路。",
+    safety:"石板路防滑；别为了拍照挡路。",
+    food:["百果或糕点浅尝","正经午饭选居民区小馆"],
+    coffee:["运河边安静店"],
+    packing:["舒服的鞋","相机或手机稳定器"],
+    timeline:[["上午","进镇","先水路后小巷。"],["中午","小馆","记录真实花费。"],["下午","咖啡和书店","坐得住再坐。"],["傍晚","离开","黄金时段前走，体验更好。"]],
+    shots:["水路","石桥","小巷","咖啡","人物背影"],
+    costHint:{充电:35,门票:0,餐饮:90,咖啡:60,停车:20}},
+  {id:"dongqian",name:"宁波 · 东钱湖",place:"宁波鄞州",tags:["湖景","日落","咖啡"],drive:2.7,km:180,energy:"适中",season:[3,4,9,10,11],
+    intro:"环湖骑行或开车都可以。比西湖松，比水库有生活气息。",
+    highlight:"选一段岸线慢慢走，比环一整圈更像旅行。",
+    budget:"几乎没有强制门票，花费很好控。",
+    planB:"风大改老城小馆、天一阁外圈或东钱湖咖啡馆发呆。",
+    safety:"环湖注意自行车和来车。",
+    food:["湖鲜或宁波面条"],
+    coffee:["湖景咖啡或县城独立店"],
+    packing:["薄外套","若骑行带头盔"],
+    timeline:[["上午","抵达东钱湖","先选南岸或北岸。"],["中午","湖鲜或面"],["下午","咖啡+散步"],["傍晚","日落返程"]],
+    shots:["湖面","栈道","骑行或公路","咖啡","日落"],
+    costHint:{充电:60,停车:20,餐饮:110,咖啡:70,其他:30}},
+  {id:"jinshan",name:"金山 · 廊下与海边",place:"上海金山",tags:["海岛","轻松","出片"],drive:1.5,km:80,energy:"轻松",season:[5,6,7,8,9,10],
+    intro:"上海最南边的海。不想出城太远，就去廊下乡村和金山城市沙滩附近找光线。",
+    highlight:"沙滩人多就去防风林和渔村公路，照片更干净。",
+    budget:"市内电耗很低，很适合「今天好累但还是想出门」。",
+    planB:"海边风沙大就转枫泾或廊下田野。",
+    safety:"别下未开放堤岸；风大抓紧物品。",
+    food:["廊下农家菜或金山嘴海鲜"],
+    coffee:["乡村咖啡馆或海边便利店也成立"],
+    packing:["防风","墨镜","湿巾"],
+    timeline:[["上午","廊下田野","先农村后海。"],["中午","农家菜"],["下午","海边或防风林"],["傍晚","随便看日落，不赶也行"]],
+    shots:["田野","防风林","海岸","人物","晚霞"],
+    costHint:{充电:15,餐饮:90,咖啡:40,其他:20}},
+  {id:"yushan",name:"常熟 · 虞山",place:"苏州常熟",tags:["山林","湖景","疗愈"],drive:1.6,km:90,energy:"轻松",season:[3,4,10,11],
+    intro:"尚湖和虞山连在一起，爬山、沿湖、喝杯茶，一天刚刚好。",
+    highlight:"不一定要登顶，沿湖走一段往往更舒服。",
+    budget:"近郊标准花费，适合当作「恢复体力」的一周。",
+    planB:"下雨改常熟老街、书店和面馆。",
+    safety:"山路台阶多，量力。",
+    food:["常熟叫化鸡浅尝或一碗面"],
+    coffee:["尚湖附近或老城区"],
+    packing:["运动鞋","水"],
+    timeline:[["上午","尚湖或虞山","二选一主线。"],["中午","城里吃面"],["下午","茶或咖啡"],["傍晚","返沪"]],
+    shots:["湖面","山林","老街","一碗面","黄昏"],
+    costHint:{充电:25,门票:40,餐饮:80,咖啡:50,停车:20}},
+  {id:"jingshan",name:"余杭 · 径山",place:"杭州余杭",tags:["山林","咖啡","疗愈"],drive:2.4,km:160,energy:"适中",season:[3,4,5,9,10],
+    intro:"茶、竹、公路和山里的慢。比西湖适合「逃离」，也比莫干山少一点表演。",
+    highlight:"如果只做一件事：坐下来把一壶茶喝完。",
+    budget:"茶和午餐是主支出。",
+    planB:"山路不好走就去良渚或径山脚下茶村。",
+    safety:"盘山路会车；雾天减速。",
+    food:["茶村家常菜"],
+    coffee:["茶也可以是咖啡的替代，别强迫自己"],
+    packing:["薄羽绒或外套","防滑鞋"],
+    timeline:[["上午","上山或茶村"],["中午","家常菜"],["下午","喝茶/咖啡"],["傍晚","下山"]],
+    shots:["茶园","竹林","公路","茶席","云雾"],
+    costHint:{充电:55,餐饮:90,茶咖啡:80,其他:30}},
+  {id:"dianshan",name:"青浦 · 淀山湖",place:"上海青浦",tags:["湖景","轻松","日落"],drive:1.1,km:50,energy:"轻松",season:[3,4,5,6,8,9,10,11],
+    intro:"几乎算出城游。淀山湖、朱家角、太阳岛周边，适合下班后状态一般的那一周。",
+    highlight:"朱家角可以只走边角，湖岸才是主菜。",
+    budget:"地铁+出租也行，自驾停车注意周末外牌。",
+    planB:"古镇挤就只留湖岸和咖啡。",
+    safety:"湖边风大；古镇石板滑。",
+    food:["青浦小馆，避开古镇最中心"],
+    coffee:["湖景或朱家角外围"],
+    packing:["随时能走的衣服"],
+    timeline:[["上午","湖岸散步"],["中午","小馆"],["下午","咖啡或古镇一角"],["傍晚","日落"]],
+    shots:["湖面","芦苇","公路","咖啡","晚霞"],
+    costHint:{充电:12,停车:20,餐饮:80,咖啡:50,其他:10}},
+  {id:"shaoxing",name:"绍兴 · 鉴湖与东湖",place:"绍兴",tags:["湖景","古镇","出片"],drive:2.6,km:180,energy:"适中",season:[3,4,10,11],
+    intro:"水和石、乌篷船、黄酒。别把鲁迅故里走成任务，选东湖或鉴湖待一下午。",
+    highlight:"船可以坐，但岸上的树影往往更好看。",
+    budget:"酒和午饭容易超，提前设上限。",
+    planB:"景区票复杂就去书圣故里外围和咖啡馆。",
+    safety:"酒后绝不开车。",
+    food:["臭豆腐点到为止","正经吃一碗面或醉虾浅尝"],
+    coffee:["老城区独立店"],
+    packing:["相机","不怕湿的鞋"],
+    timeline:[["上午","东湖或鉴湖","水和石比故居打卡更值得。"],["中午","城区简餐","记下真实价格。"],["下午","咖啡或黄酒文化","只看不贪杯，酒后不开车。"],["傍晚","返程","预留出城时间。"]],
+    shots:["水面","乌篷船","石桥","酒坛","人物"],
+    costHint:{充电:60,门票:70,餐饮:110,咖啡:50,其他:30}},
+  {id:"yixing",name:"宜兴 · 竹海与陶",place:"无锡宜兴",tags:["山林","出片","疗愈"],drive:3.2,km:240,energy:"充实",season:[4,5,6,7,8,9,10],
+    intro:"竹海比安吉更疏一点，再加紫砂和一顿当地菜，周二会过得很满。",
+    highlight:"陶只逛不买，也能拍得很好看。",
+    budget:"往返偏长，上山前在县城充满。餐饮别再加体验项目。",
+    planB:"竹海湿滑就改陶都和茶馆。",
+    safety:"往返里程长，周一晚尽量先睡一觉。",
+    food:["阳羡茶和当地河鲜适量"],
+    coffee:["竹海或陶都附近"],
+    packing:["防滑","换洗衣物（若住一晚）"],
+    timeline:[["周一晚","先开一段","不要一次开满。"],["上午","竹海"],["下午","陶都或咖啡"],["傍晚","视体力返程或住一晚"]],
+    shots:["竹海","陶罐","茶","山路","人物"],
+    costHint:{充电:85,门票:60,餐饮:120,咖啡:60,其他:40}},
+  {id:"citycafe",name:"市区 · 咖啡与散步",place:"出发城市内",tags:["咖啡","疗愈","轻松"],drive:0.4,km:15,energy:"轻松",season:[1,2,3,4,5,6,7,8,9,10,11,12],
+    intro:"不一定要出城。选两家没去过的店、一段能走的滨水或公园，也算一次逃离。",
+    highlight:"把手机调成静音，坐满一杯的时间。",
+    budget:"两杯咖啡加一顿午饭，通常低于 200。",
+    planB:"下雨就只留咖啡馆和书店，不算失败。",
+    safety:"行人优先，别为了拍照挡路。",
+    food:["普通午饭就好，不必专门找网红餐"],
+    coffee:["一家熟店 + 一家没去过的"],
+    packing:["书或耳机","充电宝"],
+    timeline:[["上午","第一家店","不赶，坐下来。"],["中午","随便吃"],["下午","散步或第二家"],["傍晚","回家"]],
+    shots:["窗光","杯子","街道","脚步","天空"],
+    costHint:{交通:30,餐饮:70,咖啡:80,其他:20}},
+  {id:"stayhome",name:"不出门 · 真正休息",place:"家里",tags:["疗愈","轻松"],drive:0,km:0,energy:"轻松",season:[1,2,3,4,5,6,7,8,9,10,11,12],
+    intro:"52 周不必周周上路。睡眠、洗衣、把房间打开窗，也是计划的一部分。",
+    highlight:"今天的目标可以只是：不亏待自己的身体。",
+    budget:"¥0 也完全成立。",
+    planB:"如果中午状态回来了，再出门喝一杯。",
+    safety:"休息不是懒，是为了下一趟能安全开车。",
+    food:["自己做或点一顿喜欢的"],
+    coffee:["家里那杯也算"],
+    packing:["不用打包"],
+    timeline:[["上午","睡到自然醒"],["中午","好好吃一顿"],["下午","无所事事被允许"],["傍晚","为明天做一点点准备"]],
+    shots:["窗户","一顿饭","任意空镜"],
+    costHint:{餐饮:40,其他:0}},
+  {id:"wildcard",name:"当天决定",place:"未定",tags:["轻松"],drive:1,km:0,energy:"适中",season:[1,2,3,4,5,6,7,8,9,10,11,12],
+    intro:"先空着。早上起来看天气、看精力，再在路线库里抽一张。",
+    highlight:"不确定本身就是自由度。",
+    budget:"出发前再设。",
+    planB:"抽到不想去的就再抽，或改成市区。",
+    safety:"临时出发也要看电量和睡眠。",
+    food:["到了再找"],
+    coffee:["到了再找"],
+    packing:["常备包：证件、充电、防晒"],
+    timeline:[["早上","看天气和精力","用首页的抽签。"],["上午","出发或改休息"],["下午","按抽到的走"],["傍晚","回来"]],
+    shots:["出发瞬间","当天最喜欢的一帧"],
+    costHint:{机动:100}}
+];
+
+const TESLA_NOTES = {
+  mamu:{drive:"跨海大桥风大、耗电会偏高。高速可用辅助驾驶，进岛和山路自己开，别把辅助驾驶当睡觉。",range:"建议出发 80% 以上，导航加入一个服务区或舟山超充。凌晨等日出用驻车空调，看一眼剩余电量。",charge:["出发前用地图搜超充并加入导航","舟山城区或服务区备份一枪"],park:"山路只停正规点，不要为了拍停在弯道或崖边。",shoot:"银色/白色车身对海面很出片。先把车停安全，再拍车头+海。"},
+  anji:{drive:"山路湿滑时关掉辅助驾驶。竹海路窄，会车慢。",range:"山里桩少，上山前在安吉或德清充满。",charge:["县城超充","不要指望景区里有桩"],park:"注意限高和软基停车位。",shoot:"竹林里停稳再拍侧身，叶子当前景。"},
+  xishan:{drive:"高速辅助驾驶，环岛公路自己开。",range:"往返不远，苏州超充密，心理负担小。",charge:["苏州城区或吴中超充","回家充也完全够"],park:"日落机位先确认能合法停车，不要占应急带。",shoot:"环岛公路+车尾+太湖，是很稳的账号视觉。"},
+  chongming:{drive:"过桥注意风。岛上自己开更从容。",range:"不远，陈家镇/城桥一带通常能找到桩。",charge:["岛上超充当备份","回家充即可"],park:"湿地停车场看开放时间。",shoot:"长堤和天空衬车身，风大关好充电口盖。"},
+  nanbeihu:{drive:"近，山路短，全程自己开也轻松。",range:"回家充电就行。",charge:["海盐超充备用"],park:"上山观景只停指定点。",shoot:"山海同框时把车放在安全的前景或干脆不入画。"},
+  moganshan:{drive:"盘山路关闭辅助驾驶，下山用动能回收，别猛刹。",range:"山上几乎没超充，德清满电再上山。若住一晚可问民宿是否有慢充。",charge:["德清超充","不要依赖山上的桩"],park:"坡道一定挂 P，轮挡更好。",shoot:"雾中别墅+车头，电影感很强。"},
+  yuantouzhu:{drive:"无锡超充密。景区路段自己开。",range:"常规往返，电量压力小。",charge:["滨湖或市区超充"],park:"花期车位紧张，早到或停外围再坐车。",shoot:"车可以只在蠡湖边拍，不必开进最挤的点。"},
+  nanxun:{drive:"周二好停。古镇内走路，车放外围。",range:"近郊标准。",charge:["湖州或南浔超充"],park:"不要开进仅限行人的巷。",shoot:"车与古镇不必强行同框，水路才是主菜。"},
+  dongqian:{drive:"环湖自己开或停下来走路。",range:"宁波超充多。",charge:["东钱湖或鄞州超充"],park:"栈道附近只停停车场。",shoot:"车停湖岸正规位，拍侧身+湖面。"},
+  jinshan:{drive:"几乎算出城游，电耗很低。",range:"回家充。",charge:["金山或奉贤超充备用"],park:"海边风沙大，充电口朝背风更好。",shoot:"防风林和田野比沙滩人少，车更好入画。"},
+  yushan:{drive:"近郊恢复体力的一周。",range:"常熟超充足够。",charge:["常熟超充"],park:"尚湖停车场。",shoot:"湖边留一张车的空镜即可。"},
+  jingshan:{drive:"盘山路自己开。",range:"山里桩少，余杭/杭州充好再上。",charge:["余杭超充","不要指望茶村有快充"],park:"茶村门口别堵路。",shoot:"茶园公路+车，比山顶大景更生活。"},
+  dianshan:{drive:"特斯拉最省心的一档。",range:"青浦超充很多，几乎不用规划。",charge:["青浦超充或目的充电"],park:"湖岸正规停车。",shoot:"芦苇、晚霞、车侧，一套就能发。"},
+  shaoxing:{drive:"酒后绝不开车，黄酒只看不喝或代驾。",range:"绍兴超充足够。",charge:["绍兴城区超充"],park:"东湖外围停车场。",shoot:"车放一边，水面和石桥是主画面。"},
+  yixing:{drive:"往返偏长，周一晚可先开一段。山路自己开。",range:"出发 80%+，宜兴城区安排一枪。",charge:["宜兴超充","上竹海前充满"],park:"竹海景区停车场。",shoot:"竹径尽头露出车头，一张就够用。"},
+  citycafe:{drive:"市区目的充电或超充顺便停车。",range:"电耗可忽略。",charge:["目的地超充/目的充电"],park:"别停在消防通道拍车。",shoot:"侧身一张，重点仍是咖啡和街道。"},
+  wildcard:{drive:"抽到目的地再规划电量，不要空着电出门。",range:"先看导航到达剩余。",charge:["导航加超充再出发"],park:"到了再看。",shoot:"出发瞬间的中控和车头。"}
+};
+
+const CHARM = [
+  {n:"01", title:"下班，门一关", text:"周一的噪音被关在门外。座舱足够静，人会先把肩膀放下来，再决定开多远。这不是参数，是身体先懂的差别。"},
+  {n:"02", title:"高速一段就够", text:"辅助驾驶适合路况好的高速，让长途不那么累。它不能替你看路，也不能替你睡觉，但会让「只有一天假」变得可行。"},
+  {n:"03", title:"车是休息舱", text:"等日出、躲阵雨、超充时眯一会儿，用驻车空调。不用让发动机空转，也不用在车外冻着。车停下来，生活还在继续。"},
+  {n:"04", title:"车本身就是风景", text:"海边、竹林、湖岸，车头或侧身入画就成立。客户来试驾，不要只绕小区：停到能拍照的地方，他才会记住。"},
+  {n:"05", title:"超充也是行程", text:"不是耽误，是下来买杯咖啡的理由。上海周边桩点密，规划进导航，心理负担会小很多。"},
+  {n:"06", title:"回家插上枪", text:"人睡觉，车也在充电。第二天电费账单，通常只是同距离油车的一小部分。省下的钱，刚好够下一杯景观位咖啡。"}
+];
+const ROUTE_PITCH = {
+  mamu:{use:["辅助驾驶","驻车空调","超充","哨兵"],pitch:"跨海等日出，最能体会安静和续航。车是凌晨的休息舱。"},
+  anji:{use:["动能回收","座舱静音","前备箱"],pitch:"竹海里听得见叶子。山路上把辅助驾驶关掉，把耳朵打开。"},
+  xishan:{use:["辅助驾驶","哨兵","出片"],pitch:"环岛公路加车尾加太湖，一张图就能讲完这辆车。"},
+  chongming:{use:["过桥续航","驻车空调"],pitch:"近郊一天，电耗很低，适合第一次把电车开出城。"},
+  nanbeihu:{use:["出片","短途电耗"],pitch:"山海同框，车可以当前景，也可以不当。近，所以轻松。"},
+  moganshan:{use:["动能回收","驻车空调","民宿慢充"],pitch:"盘山路是电车的舒适区。雾里的车头，比配置表好记。"},
+  yuantouzhu:{use:["超充网络","出片"],pitch:"花期人多，车停外围。无锡超充密，心理负担小。"},
+  nanxun:{use:["短途","座舱静音"],pitch:"车放古镇外，水路才是主菜。电车负责把人舒服地送过去。"},
+  dongqian:{use:["超充","出片"],pitch:"环湖停一张侧身，宁波的桩足够让人放心。"},
+  jinshan:{use:["低电耗","出片"],pitch:"今天好累也出得去。防风林里的车，比沙滩更好拍。"},
+  yushan:{use:["近郊","低电耗"],pitch:"恢复体力的一周。湖边留一张空镜就够。"},
+  jingshan:{use:["动能回收","座舱静音"],pitch:"茶园公路上的车，比山顶大景更像生活。"},
+  dianshan:{use:["目的充电","出片"],pitch:"特斯拉最省心的一档。芦苇、晚霞、车侧。"},
+  shaoxing:{use:["超充","出片"],pitch:"水面和石桥是主画面。酒只看不喝，车要开回去。"},
+  yixing:{use:["超充","动能回收","续航"],pitch:"稍远的一趟，能把「一天假能不能去」讲清楚。"},
+  citycafe:{use:["目的充电","静音"],pitch:"不一定出城。两家咖啡，车停在超充旁，也是车生活。"},
+  wildcard:{use:["导航超充"],pitch:"不确定本身就是电车的自由度：先看电，再决定多远。"}
+};
+function gasEstimate(r){
+  const km = Math.round((Number(r.km)||0)*2);
+  return km ? Math.round(km * 0.08 * 8) : 0;
+}
+function salesFooter(){
+  const n = S.salesName || "";
+  const store = S.salesStore || "";
+  const wx = S.salesWx || "";
+  if (!n && !store && !wx) {
+    return `<div class="card"><p class="small">在首页最下面填上门店和顾问，发给客户时会显示名片。</p></div>`;
+  }
+  return `<div class="card sales-card">
+    <div class="ey" style="opacity:.7">TEST DRIVE · ${dayName()} ESCAPE</div>
+    <h3 style="margin:8px 0 6px;color:#fff">${esc(n)||"特斯拉顾问"}</h3>
+    <p class="small">${esc(store)||""}${wx?`<br>微信 ${esc(wx)}`:""}</p>
+    <p class="small" style="margin-top:8px">${esc(S.salesInvite)||"这不是配置表。这是一个只有一天假的人，怎么把周二过完。试驾请走一段高速，再停到能看见风景的地方。"}</p>
+    <button class="btn gold block" onclick="copyInvite()">复制给客户的一段话</button>
+  </div>`;
+}
+function copyInvite(){
+  const n = S.salesName || "我";
+  const store = S.salesStore ? "（"+S.salesStore+"）" : "";
+  const wx = S.salesWx ? "\n微信："+S.salesWx : "";
+  const invite = S.salesInvite || "这不是配置表。这是一个只有一天假的人，怎么把周二过完。";
+  copyText(`${n}${store} 邀请你看一份「周二逃离计划」。\n\n${invite}\n\n试驾建议：不要只绕小区。走 20 分钟高速，再找一处能停车看风景的地方，打开驻车空调坐两分钟。${wx}`);
+}
+function talkingPoints(){
+  return [
+    "先问客户每周能离开城市多久，再谈续航。一天假、300 公里内，上海周边几乎都能覆盖。",
+    "别先讲马力。请他坐进车里关上门，再听外面。静，是这一天能成立的前提。",
+    "超充不是耽误，是行程里的咖啡。打开地图给他看家到目的地沿途的桩。",
+    "试驾路线：高速一段 + 能拍照的停靠。驻车空调开着，比绕桩更像拥有之后的生活。",
+    "电费用真账本讲。同距离油车大概 3 到 4 倍。省下的钱客户自己能算。",
+    "辅助驾驶要讲边界：路况好才用，不能当睡觉，山路和雨天自己开。诚实比什么都能成交。"
+  ];
+}
+
+function teslaShots(r){
+  if (r.id==="stayhome") return [];
+  if (r.id==="citycafe") return [
+    {title:"停车场或路边的车", icon:"🚘", group:"车上", tip:"不挡路，侧身一帧即可"}
+  ];
+  return [
+    {title:"车 + 主风景", icon:"🚘", group:"车上", tip:"先停安全处，车头或侧身入画，留一点天空"},
+    {title:"中控导航 / 电量", icon:"🗺️", group:"车上", tip:"出发或到达，屏幕避免反光"},
+    {title:"超充或充电口", icon:"🔌", group:"车上", tip:"等充电的窗景也很能讲故事"},
+    {title:"前备箱取东西", icon:"📦", group:"车上", tip:"打开的瞬间，生活感"}
+  ];
+}
+function shotIcon(title){
+  const rules = [[/车|导航|中控|超充|充电|前备箱/,"🚘"],[/夜|灯/,"🌙"],[/海|湖|水|溪|船/,"🌊"],[/日[出落]|晚霞|夕阳/,"🌅"],[/竹|山|林|茶|田/,"🌿"],[/咖啡|窗|杯/,"☕"],[/人|背影|穿搭/,"🧍"],[/村|古|桥|街|巷/,"🏘️"],[/雾|云|天/,"☁️"],[/食|面|饭/,"🍜"]];
+  for (const [re,ic] of rules) if (re.test(title)) return ic;
+  return "📷";
+}
+function shotGroup(title){
+  if (/车|导航|中控|超充|充电|前备箱|天幕/.test(title)) return "车上";
+  if (/人|背影|穿搭/.test(title)) return "人";
+  return "风景";
+}
+function allShots(r){
+  const seen = new Set();
+  return teslaShots(r).concat((r.shots||[]).map(title => ({title, icon:shotIcon(title), tip:"", group:shotGroup(title)})))
+    .filter(s => { if (seen.has(s.title)) return false; seen.add(s.title); return true; });
+}
+function chargeEstimate(r){
+  const km = Math.round((Number(r.km)||0)*2);
+  const wh = {"Model 3":155,"Model 3 长续航":160,"Model Y":175,"Model X":220,"Model S":170,"其他":180}[S.teslaModel||"Model Y"]||175;
+  const kwh = km ? Math.round(km * wh / 1000) : 0;
+  return {km, kwh, yuan: Math.round(kwh*1.7)};
+}
+function packZones(r){
+  const zones = [
+    {key:"frunk", name:"前备箱", sub:"重物、水和外套放这里，开关方便，也不占座舱。", items:[
+      {title:"外套 / 薄羽绒", icon:"🧥", tip:"海边和山上温差大"},
+      {title:"水 + 简单零食", icon:"💧", tip:"别为了拍而空腹赶路"},
+      {title:"充电宝 / 相机电池", icon:"🔋", tip:"车上能充手机，相机不一定"},
+      {title:"替换鞋或鞋袋", icon:"👟", tip:"脏鞋不进座舱"}
+    ]},
+    {key:"cabin", name:"座舱随手", sub:"伸手能拿到，不要堆在中控和副驾脚坑。", items:[
+      {title:"墨镜", icon:"🕶️", tip:"海面和天幕都反光"},
+      {title:"湿巾 / 纸巾", icon:"🧻", tip:"车内和镜头都能用"},
+      {title:"卡片钥匙", icon:"🔑", tip:"手机没电也能开门"},
+      {title:"手机支架（可选）", icon:"📱", tip:"拍路况时用，开车时别玩"}
+    ]},
+    {key:"car", name:"出发前在车上勾", sub:"中控里点几下，比多带东西更重要。", items:[
+      {title:"导航已加超充", icon:"🧭", tip:"看到达剩余电量"},
+      {title:"出发电量够", icon:"⚡", tip:"尽量留到站 20% 以上"},
+      {title:"哨兵模式", icon:"🛡️", tip:"停车拍风景时打开"},
+      {title:"驻车空调 / 露营", icon:"❄️", tip:"等日出、补觉、避暑"}
+    ]}
+  ];
+  const extra = (r.packing||[]).filter(x => x && x!=="不用打包");
+  if (extra.length) zones.push({key:"extra", name:"这一站多带", sub:"路线特有的，可按当天删。", items: extra.map(title => ({title, icon:"✦", tip:""}))});
+  return zones;
+}
+function flipCheck(el, key){
+  const on = !S.checks[key];
+  S.checks[key] = on ? 1 : 0;
+  save();
+  el.classList.toggle("on", !!on);
+  const root = el.closest("[data-progress]");
+  if (!root) return;
+  const cards = [...root.querySelectorAll(".shot-card,.pack-item")];
+  const n = cards.filter(x => x.classList.contains("on")).length;
+  const lab = root.querySelector("[data-progress-label]");
+  if (lab) lab.textContent = n + " / " + cards.length;
+  const bar = root.querySelector(".bar i");
+  if (bar) bar.style.width = (cards.length ? n/cards.length*100 : 0) + "%";
+}
+function filterShots(btn, group){
+  const box = btn.closest("[data-progress]");
+  box.querySelectorAll(".shot-card").forEach(c => { c.style.display = (!group || c.dataset.group===group) ? "" : "none"; });
+  box.querySelectorAll("[data-sg]").forEach(b => {
+    const on = b.getAttribute("data-sg")===group;
+    b.classList.toggle("gold", on);
+    b.classList.toggle("secondary", !on);
+  });
+}
+function renderShotBoard(r, prefix){
+  const shots = allShots(r);
+  const done = shots.filter((_,i)=>S.checks[prefix+i]).length;
+  return `<div class="card" data-progress>
+    <div class="shot-head"><b>拍摄清单</b><span class="muted" data-progress-label>${done} / ${shots.length}</span></div>
+    <div class="bar"><i style="width:${shots.length?done/shots.length*100:0}%"></i></div>
+    <div class="tabs" style="margin-top:10px">
+      <button class="btn gold" data-sg="" onclick="filterShots(this,'')">全部</button>
+      <button class="btn secondary" data-sg="车上" onclick="filterShots(this,'车上')">车上</button>
+      <button class="btn secondary" data-sg="风景" onclick="filterShots(this,'风景')">风景</button>
+      <button class="btn secondary" data-sg="人" onclick="filterShots(this,'人')">人</button>
+    </div>
+    <div class="shot-grid">${shots.map((s,i)=>`
+      <button type="button" class="shot-card ${S.checks[prefix+i]?"on":""}" data-group="${s.group}" onclick="flipCheck(this,'${prefix+i}')">
+        <span class="tick"></span><span class="ico">${s.icon}</span><b>${s.title}</b>
+        <span class="group-mini">${s.group}</span>${s.tip?`<span class="tip">${s.tip}</span>`:""}
+      </button>`).join("")}</div>
+    <p class="hint">点格子就勾上。车上几张是特斯拉自驾很稳的画面，风景按当天心情拍，不必全收齐。</p>
+  </div>`;
+}
+function renderPackBoard(r){
+  const zones = packZones(r);
+  const keys = [];
+  const html = zones.map(z => {
+    const items = z.items.map((it,i) => {
+      const key = `${r.id}_pk_${z.key}_${i}`;
+      keys.push(key);
+      return `<button type="button" class="pack-item ${S.checks[key]?"on":""}" onclick="flipCheck(this,'${key}')">
+        <span class="tick"></span><span class="ico">${it.icon}</span>
+        <span><b>${it.title}</b>${it.tip?`<span class="tip">${it.tip}</span>`:""}</span>
+      </button>`;
+    }).join("");
+    return `<div class="pack-zone"><h4>${z.name}</h4><p class="sub">${z.sub}</p><div class="pack-grid">${items}</div></div>`;
+  }).join("");
+  const done = keys.filter(k=>S.checks[k]).length;
+  return `<div class="card" data-progress>
+    <div class="shot-head"><b>随身 / 车上怎么放</b><span class="muted" data-progress-label>${done} / ${keys.length}</span></div>
+    <div class="bar"><i style="width:${keys.length?done/keys.length*100:0}%"></i></div>
+    ${html}
+    <p class="hint">按特斯拉的空间来：前备箱放行李，座舱只留随手的，功能在中控勾。不需要的格子不用点。</p>
+  </div>`;
+}
+function renderTeslaCard(r){
+  if (r.id==="stayhome") return `<div class="card tesla-card"><b>今天不开车也成立</b><p class="small" style="margin-top:8px">车在家充电，人好好睡觉。这同样是为了下一次能安全出发。</p></div>`;
+  const n = TESLA_NOTES[r.id] || {};
+  const p = ROUTE_PITCH[r.id] || {};
+  const est = chargeEstimate(r);
+  return `<div class="card tesla-card">
+    <div class="shot-head"><b>⚡ 这一趟怎么跑</b><span class="muted">出发前看一眼</span></div>
+    <div class="note">${n.drive||"高速路况好可以用辅助驾驶，进出目的地和山路自己开。辅助驾驶不能代替休息。"}</div>
+    <div class="feat">${(p.use||["辅助驾驶","超充"]).map(x=>`<span>${x}</span>`).join("")}</div>
+    <div class="kv"><span>往返约</span><b>${est.km||"—"} km</b></div>
+    <div class="kv"><span>粗算电费</span><b>${est.kwh?est.kwh+" kWh · ¥"+est.yuan:"很低"}</b></div>
+    ${n.range?`<p class="small" style="margin-top:8px">${n.range}</p>`:""}
+    <p class="small"><b>超充</b>　${(n.charge||["沿途超充当备份"]).join(" · ")}</p>
+    <p class="small"><b>停车再拍</b>　${n.park||"只停平整正规车位，坡道挂 P。"}</p>
+    <p class="hint">电耗粗算，以车机导航为准。桩位出发前用地图再核一次。</p>
+    <button class="btn secondary block" onclick="go('charm')">用车注意事项</button>
+  </div>`;
+}
+
+function defaultState(){
+  return {
+    city:"上海", restDay:2, budget:500, energy:"适中", teslaModel:"Model Y",
+    salesName:"", salesStore:"", salesWx:"", salesInvite:"",
+    vibe:[], hidden:[], custom:[], overrides:{},
+    checks:{}, weeks:{}, expenses:[],
+    journal:{}, completed:{},
+    create:{routeId:"mamu", tone:"heal"}
+  };
+}
+function load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(KEY)||"{}");
+    const base = defaultState();
+    return Object.assign(base, raw, {
+      custom: Array.isArray(raw.custom)?raw.custom:[],
+      hidden: Array.isArray(raw.hidden)?raw.hidden:[],
+      overrides: raw.overrides&&typeof raw.overrides==="object"?raw.overrides:{},
+      checks: raw.checks&&typeof raw.checks==="object"?raw.checks:{},
+      weeks: raw.weeks&&typeof raw.weeks==="object"?raw.weeks:{},
+      expenses: Array.isArray(raw.expenses)?raw.expenses:[],
+      journal: raw.journal&&typeof raw.journal==="object"?raw.journal:{},
+      completed: raw.completed&&typeof raw.completed==="object"?raw.completed:{},
+      vibe: Array.isArray(raw.vibe)?raw.vibe:[],
+      create: Object.assign({routeId:"mamu", tone:"heal"}, raw.create||{})
+    });
+  }catch(e){ return defaultState(); }
+}
+let S = load();
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+function allRoutes(){
+  const map = {};
+  BUILTIN.forEach(r => map[r.id] = Object.assign({}, r, S.overrides[r.id]||{}));
+  S.custom.forEach(r => map[r.id] = Object.assign({}, r, S.overrides[r.id]||{}));
+  return Object.values(map).filter(r => !S.hidden.includes(r.id));
+}
+function routeById(id){ return allRoutes().find(r => r.id===id) || allRoutes()[0]; }
+
+function nextTuesdays(n=52){
+  const now = new Date();
+  let cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let guard = 0;
+  while (cur.getDay() !== S.restDay && guard < 8) {
+    cur.setDate(cur.getDate() + 1);
+    guard++;
+  }
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    out.push(new Date(cur));
+    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 7);
+  }
+  return out;
+}
+function fmt(d){ return `${d.getMonth()+1}月${d.getDate()}日`; }
+function iso(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function monthName(d){ return `${d.getFullYear()}年${d.getMonth()+1}月`; }
+function dayName(){ return ["周日","周一","周二","周三","周四","周五","周六"][S.restDay]; }
+function nextWorkday(){ return ["周日","周一","周二","周三","周四","周五","周六"][(S.restDay+1)%7]; }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1400);
+}
+function copyText(text){
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(()=>toast("已复制")).catch(()=>fallbackCopy(text));
+  else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast("已复制"); }catch(e){ toast("复制失败，请长按"); }
+  ta.remove();
+}
+
+function seasonOk(r){
+  const m=new Date().getMonth()+1;
+  return !r.season || r.season.includes(m);
+}
+function matchEnergy(r){
+  const limit = {轻松:2.1, 适中:3.1, 充实:99}[S.energy] || 3.1;
+  if (typeof r.drive === "number") return r.drive <= limit;
+  const order = {轻松:1, 适中:2, 充实:3};
+  return (order[r.energy] || 2) <= (order[S.energy] || 2);
+}
+function matchVibe(r){
+  if(!S.vibe.length) return true;
+  return S.vibe.some(v => (r.tags||[]).includes(v));
+}
+function suggested(){
+  return allRoutes()
+    .filter(r => !["stayhome","wildcard"].includes(r.id))
+    .filter(seasonOk).filter(matchEnergy).filter(matchVibe);
+}
+
+function spentTotal(){ return S.expenses.reduce((a,x)=>a+Number(x.amount||0),0); }
+function doneCount(){ return Object.keys(S.completed).length; }
+function weekPlan(dateIso){ return S.weeks[dateIso] || {}; }
+
+function renderHero(){
+  document.getElementById("heroText").innerHTML = `从${S.city}开 ${S.teslaModel||"特斯拉"} 出发，把${dayName()}留给自己。<br>想近就近，想远就远，路线可以随时改。`;
+  document.getElementById("heroChips").innerHTML = [
+    `⚡ ${S.teslaModel||"特斯拉"}`,`🌿 自然`,`☕ 咖啡`,`📷 出片`,`💰 ¥${S.budget}`
+  ].map(x=>`<span class="chip">${x}</span>`).join("");
+}
+
+function renderHome(){
+  const tues = nextTuesdays(1)[0];
+  const w = weekPlan(iso(tues));
+  const next = w.routeId ? routeById(w.routeId) : (suggested()[0] || allRoutes()[0]);
+  const done = doneCount();
+  const spent = spentTotal();
+  const rec = suggested().slice(0,3);
+  document.getElementById("home").innerHTML = `
+    <div class="section">
+      <div class="head"><h2>我的逃离</h2><span class="muted">${new Date().getFullYear()}</span></div>
+      <div class="grid3">
+        <div class="stat"><b>${done}</b><span>已完成</span></div>
+        <div class="stat"><b>¥${spent}</b><span>累计花费</span></div>
+        <div class="stat"><b>${allRoutes().length}</b><span>路线库存</span></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="head"><h2>下一次 ${dayName()}</h2><span class="muted">${fmt(tues)}</span></div>
+      ${routeCard(next, true)}
+      <div class="row">
+        <button class="btn secondary rowbtn" onclick="assignWeek('${iso(tues)}','${next.id}')">定为下一站</button>
+        <button class="btn gold rowbtn" onclick="openDice()">按今天的状态抽</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="head"><h2>今天精力如何</h2><span class="muted">决定走多远</span></div>
+      <div class="energy">
+        ${[["轻松","近处慢逛"],["适中","正常一天"],["充实","愿意开远"]].map(([k,s])=>`
+          <button class="${S.energy===k?"on":""}" onclick="setEnergy('${k}')"><b>${k}</b>${s}</button>
+        `).join("")}
+      </div>
+      <p class="hint">轻松偏 2 小时内，适中 3 小时内，充实才出现舟山、宜兴这种。随时能改，不出门也算。</p>
+    </div>
+    <div class="section">
+      <div class="head"><h2>本季更合适</h2><span class="muted">可忽略，只是建议</span></div>
+      ${rec.map(r=>routeCard(r)).join("") || `<div class="empty">把筛选放宽一点，或者自己加一条路线。</div>`}
+    </div>
+    <div class="section">
+      <div class="head"><h2>出发前在车上勾</h2><span class="muted">特斯拉版</span></div>
+      <div class="card" data-progress>
+        <div class="pack-grid">
+          ${[
+            ["⚡","出发电量","导航预估到站仍留 20%+"],
+            ["🔌","超充备份","去程或返程至少一个"],
+            ["🔑","卡片钥匙","手机没电也能开门"],
+            ["😴","睡眠够不够","不够就改近的，辅助驾驶不能当睡觉"],
+            ["🌤","天气和风力","桥上、海边会影响电耗和安全"],
+            ["📷","手机存储","相机和行车记录仪也看一下"]
+          ].map((x,i)=>`<button type="button" class="pack-item ${S.checks["prep"+i]?"on":""}" onclick="flipCheck(this,'prep${i}')">
+            <span class="tick"></span><span class="ico">${x[0]}</span>
+            <span><b>${x[1]}</b><span class="tip">${x[2]}</span></span>
+          </button>`).join("")}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="head"><h2>我的规则</h2><span class="muted">想改就改</span></div>
+      <div class="card">
+        <div class="field"><label>出发城市</label>
+          <input value="${esc(S.city)}" onchange="S.city=this.value.trim()||'上海';save();renderHero();renderHome()">
+        </div>
+        <div class="field"><label>我的特斯拉</label>
+          <select onchange="S.teslaModel=this.value;save();renderHero();renderHome()">
+            ${["Model Y","Model 3","Model 3 长续航","Model X","Model S","其他"].map(n=>`<option ${ (S.teslaModel||"Model Y")===n?"selected":""}>${n}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>每周留给自己的那天</label>
+          <select onchange="S.restDay=Number(this.value);save();renderHero();renderHome()">
+            ${["周日","周一","周二","周三","周四","周五","周六"].map((n,i)=>`<option value="${i}" ${S.restDay===i?"selected":""}>${n}</option>`).join("")}
+          </select>
+        </div>
+        <p class="hint">车型只影响电耗粗算。默认周二，休别的日子整站会跟着改。</p>
+        <button class="btn secondary block" onclick="exportData()">导出我的数据</button>
+        <button class="btn ghost block" onclick="importData()">导入数据</button>
+        <button class="btn danger block" onclick="resetAll()">清空本地记录</button>
+      </div>
+    </div>`;
+}
+
+function routeCard(r, featured){
+  if(!r) return "";
+  return `<div class="card route" onclick="openDetail('${r.id}')">
+    ${(r.tags||[]).slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("")}
+    ${featured?`<span class="tag gold">下一站候选</span>`:""}
+    <h3>${r.name}</h3>
+    <p>${r.intro||""}</p>
+    <div class="meta">
+      <span>⚡ 约 ${r.drive||"?"} 小时</span>
+      <span>📍 ${r.place||""}</span>
+      <span>${r.energy||"适中"}</span>
+      ${r.custom?`<span>✏️ 自己的</span>`:""}
+    </div>
+  </div>`;
+}
+
+function checkRow(key, label){
+  const on = S.checks[key] ? "checked" : "";
+  return `<div class="check"><input type="checkbox" ${on} onchange="toggleCheck('${key}',this.checked)"><span>${label}</span></div>`;
+}
+function toggleCheck(key, on){ S.checks[key]=on?1:0; save(); }
+
+function renderExplore(){
+  const q = (window._q||"").trim();
+  let list = allRoutes().filter(matchVibe);
+  if(q) list = list.filter(r => (r.name+r.place+(r.intro||"")+(r.tags||[]).join("")).includes(q));
+  document.getElementById("explore").innerHTML = `
+    <div class="head"><h2>发现路线</h2><span class="muted">内置 ${BUILTIN.length} · 自建 ${S.custom.length}</span></div>
+    <input class="search" placeholder="搜目的地、海、竹、咖啡…" value="${esc(q)}" oninput="window._q=this.value;renderExplore()">
+    <div class="tabs">
+      <button class="btn ${!S.vibe.length?"gold":"secondary"}" onclick="setVibe([])">全部</button>
+      ${VIBES.map(v=>`<button class="btn ${S.vibe.includes(v)?"gold":"secondary"}" onclick="toggleVibe('${v}')">${v}</button>`).join("")}
+    </div>
+    <p class="hint" style="margin-top:-4px">这里是完整路线库，不受精力限制。没有喜欢的，就自己加一条。</p>
+    ${list.map(r=>routeCard(r)).join("") || `<div class="empty">没有匹配的路线。<br>放宽筛选，或点下面按钮加自己的目的地。</div>`}
+    <button class="btn block secondary" onclick="openRouteEditor()">+ 添加我自己的路线</button>
+  `;
+}
+
+function openDetail(id){
+  const r = routeById(id);
+  go("detail");
+  const done = Object.values(S.completed).some(x=>x===r.id);
+  document.getElementById("detail").innerHTML = `
+    <div class="detailTop">
+      <button class="btn back" onclick="go('explore')">←</button>
+      <b>${r.name}</b>
+    </div>
+    <div class="card">
+      ${(r.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("")}
+      <p class="small" style="margin-top:8px">${r.intro||""}</p>
+      ${r.highlight?`<div class="note" style="margin-top:10px">${r.highlight}</div>`:""}
+      <div class="meta">
+        <span>从${S.city}约 ${r.drive||"?"} 小时 / 单程约 ${r.km||"?"} km</span>
+        <span>${S.teslaModel||"特斯拉"}</span>
+        <span>${r.energy}</span>
+      </div>
+    </div>
+    ${renderTeslaCard(r)}
+    <div class="card">
+      <b>这一天怎么过</b>
+      <div class="timeline">${(r.timeline||[]).map(x=>`<div class="time"><b>${x[0]} · ${x[1]}</b><p>${x[2]||""}</p></div>`).join("")}</div>
+    </div>
+    <div class="card"><b>吃什么</b>${(r.food||[]).map(x=>`<p class="small">· ${x}</p>`).join("")}</div>
+    <div class="card"><b>咖啡 / 坐下的地方</b>${(r.coffee||[]).map(x=>`<p class="small">· ${x}</p>`).join("")}</div>
+    <div class="card"><b>天气不行就 Plan B</b><p class="small">${r.planB||"改近郊咖啡和公路，不必取消这一天。"}</p></div>
+    <div class="card"><b>预算怎么花</b><p class="small">${r.budget||""}</p>${r.costHint?Object.entries(r.costHint).map(([k,v])=>`<div class="kv"><span>${k}</span><b>¥${v}</b></div>`).join(""):""}<p class="hint">充电是粗算，以车机和实际账单为准。</p></div>
+    ${renderShotBoard(r, r.id+"_shot_")}
+    ${renderPackBoard(r)}
+    <div class="card"><b>安全</b><p class="small">${r.safety||"疲劳不开车，现场信息出发前再核一次。"} 辅助驾驶只在合适路况用，不能代替睡眠。</p></div>
+    <div class="card">
+      <b>这一站的手记</b>
+      <textarea placeholder="想写就写，不想写也完全成立。" oninput="S.journal['${r.id}']=this.value;save()">${S.journal[r.id]||""}</textarea>
+    </div>
+    <div class="row">
+      <button class="btn secondary rowbtn" onclick="useInCreate('${r.id}')">去写小红书</button>
+      <button class="btn gold rowbtn" onclick="markDone('${r.id}')">${done?"已打过卡":"标记完成"}</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost rowbtn" onclick="assignToNext('${r.id}')">排进下一${dayName()}</button>
+      <button class="btn ghost rowbtn" onclick="openRouteEditor('${r.id}')">编辑这条</button>
+    </div>
+    ${r.custom?`<button class="btn danger block" onclick="deleteRoute('${r.id}')">删除我的路线</button>`:""}
+  `;
+}
+
+function renderCreate(){
+  const r = routeById(S.create.routeId || allRoutes()[0].id);
+  const tone = S.create.tone||"heal";
+  const pack = buildPost(r, tone);
+  document.getElementById("create").innerHTML = `
+    <div class="head"><h2>小红书创作</h2><span class="muted">模板可改，语气可换</span></div>
+    <div class="tabs">
+      ${allRoutes().map(x=>`<button class="btn ${x.id===r.id?"gold":"secondary"}" onclick="S.create.routeId='${x.id}';save();renderCreate()">${x.place||x.name}</button>`).join("")}
+    </div>
+    <div class="tabs">
+      ${[["heal","治愈"],["real","真实花费"],["shot","出片"],["short","短句"]].map(([k,n])=>`
+        <button class="btn ${tone===k?"gold":"secondary"}" onclick="S.create.tone='${k}';save();renderCreate()">${n}</button>
+      `).join("")}
+    </div>
+    <div class="card"><b>标题</b><textarea id="titleBox">${pack.title}</textarea><button class="btn block" onclick="copyText(document.getElementById('titleBox').value)">复制标题</button></div>
+    <div class="card"><b>正文</b><textarea id="postBox" style="min-height:200px">${pack.body}</textarea><button class="btn block" onclick="copyText(document.getElementById('postBox').value)">复制正文</button></div>
+    ${renderShotBoard(r, r.id+"_create_")}
+    <div class="card">
+      <b>自由发挥</b>
+      <p class="small">标题和正文都能改。特斯拉、超充、车+风景都可以删掉，没有标准答案。</p>
+      <button class="btn secondary block" onclick="renderCreate()">恢复该语气的模板</button>
+    </div>
+  `;
+}
+
+function buildPost(r, tone){
+  const model = S.teslaModel || "Model Y";
+  const tags = `#${dayName()}逃离${S.city} #${r.place||""}旅行 #特斯拉自驾 #${model.replace(/\s/g,"")} #上海周边自驾 #小众旅行`.replace(/\s+/g," ");
+  const titleMap = {
+    heal: `${dayName()}逃离${S.city}｜开${model}去${r.place||r.name}，给自己一天`,
+    real: `${dayName()}逃离${S.city}｜${r.name}，充电和花费都记下来`,
+    shot: `${dayName()}逃离${S.city}｜${r.name} 车 + 风景`,
+    car: `只有一天假｜开 ${model} 去${r.place||r.name}，才懂这辆车`,
+    short: `只有一天假，我开${model}去了${r.place||r.name}`
+  };
+  const extra = {
+    heal: `只有一天假，也可以认真离开城市一会儿。\n不赶点，把时间交给${(r.tags||[])[0]||"风景"}、一杯咖啡，和车上那点安静。`,
+    real: `充电 / 过路停车 / 吃饭 / 咖啡 我都会记下来。\n目标 ¥${S.budget}，电费通常不是大头，超了也没关系。`,
+    shot: `想拍的：车+主风景 / 中控导航 / ${(r.shots||[]).slice(0,4).join(" / ")}\n先把车停安全，再拍。人物不一定露脸。`,
+    car: `这辆车最动人的不是加速。\n是关门之后的安静、等日出时的驻车空调、超充下来买的那杯咖啡。\n以及把车停在风景里，它自己就成立。\n\n不讲配置。把一个${dayName()}过完，你就懂了。`,
+    short: `${r.highlight||r.intro||""}`
+  };
+  const est = chargeEstimate(r);
+  const body = `📍${r.name}\n⚡ ${S.city}出发 · ${model} · 约${r.drive||"?"}小时\n🔋 往返约 ${est.km||"—"} km${est.kwh?" · 粗算 "+est.kwh+" kWh":""}\n💰 目标预算：¥${S.budget}\n✨ ${(r.tags||[]).join(" / ")}\n\n${extra[tone]||extra.heal}\n\n这一天可以是：\n${(r.timeline||[]).map(x=>`· ${x[0]} ${x[1]}`).join("\n")}\n\n天气不行还有 Plan B：${r.planB||"改喝咖啡，仍然算出门。"}\n\n${tags}`;
+  return {title:titleMap[tone]||titleMap.heal, body};
+}
+
+function renderLedger(){
+  const total = spentTotal();
+  const pct = Math.min(100, Math.round(total / Math.max(S.budget,1) * 100));
+  const byCat = {};
+  S.expenses.forEach(e => byCat[e.cat]=(byCat[e.cat]||0)+Number(e.amount||0));
+  document.getElementById("ledger").innerHTML = `
+    <div class="head"><h2>旅行账本</h2><span class="muted">一笔笔记，不必精确到分</span></div>
+    <div class="card">
+      <b>累计 ¥${total}</b>
+      <div class="progress">单次目标 ¥${S.budget}（可在下面改）</div>
+      <div class="bar"><i style="width:${Math.min(100, total/Math.max(S.budget*Math.max(doneCount(),1),1)*100)}%"></i></div>
+      <p class="hint">充电是这一天里最容易被低估的部分。记下来，下次和油车比就有数。</p>
+    </div>
+    <div class="card">
+      <b>记一笔</b>
+      <div class="field"><label>金额</label><input id="expAmt" type="number" placeholder="例如 68"></div>
+      <div class="field"><label>类别</label>
+        <select id="expCat">${["充电","过路停车","餐饮","咖啡","门票","住宿","其他"].map(x=>`<option>${x}</option>`).join("")}</select>
+      </div>
+      <div class="field"><label>备注（可空）</label><input id="expNote" placeholder="哪一次、哪家店"></div>
+      <button class="btn block" onclick="addExpense()">保存</button>
+    </div>
+    <div class="card">
+      <b>分类</b>
+      ${Object.keys(byCat).length?Object.entries(byCat).map(([k,v])=>`<div class="kv"><span>${k}</span><b>¥${v}</b></div>`).join(""):`<p class="small">还没有记录。</p>`}
+    </div>
+    <div class="card">
+      <b>明细</b>
+      ${S.expenses.length?S.expenses.slice().reverse().map((e,i)=>`
+        <div class="list-item">
+          <div><b>¥${e.amount}</b> ${e.cat}<div class="muted">${e.note||""} · ${e.date||""}</div></div>
+          <button class="btn ghost" onclick="delExpense(${S.expenses.length-1-i})">删</button>
+        </div>`).join(""):`<p class="small">想记多少就记多少，不记也可以。</p>`}
+    </div>
+    <div class="card" data-progress>
+      <div class="shot-head"><b>账号小目标</b><span class="muted" data-progress-label>${["goal0","goal1","goal2","goal3","goal4"].filter(k=>S.checks[k]).length} / 5</span></div>
+      <div class="bar"><i style="width:${["goal0","goal1","goal2","goal3","goal4"].filter(k=>S.checks[k]).length/5*100}%"></i></div>
+      <div class="shot-grid" style="margin-top:10px">
+        ${[
+          ["🚗","完成 3 次逃离","开出去三次，账号才算真正开始"],
+          ["📕","发出第一篇小红书","车 + 风景，不必完美"],
+          ["🗺️","建好自己的路线库","内置不够就自己加"],
+          ["✍️","留下 10 篇手记","给以后的自己看"],
+          ["👋","带朋友走一次","副驾有人，超充也没那么闷"]
+        ].map((x,i)=>`<button type="button" class="shot-card ${S.checks["goal"+i]?"on":""}" onclick="flipCheck(this,'goal${i}')">
+          <span class="tick"></span><span class="ico">${x[0]}</span><b>${x[1]}</b><span class="tip">${x[2]}</span>
+        </button>`).join("")}
+      </div>
+      <p class="hint">点格子就勾上。不必按顺序，也不必全做完。</p>
+    </div>
+  `;
+}
+
+function renderWeeks(){
+  const days = nextTuesdays(52);
+  let html = `<div class="head"><h2>52 个${dayName()}</h2><span class="muted">点进去就能改，不必填满</span></div>
+    <p class="hint">空着完全没问题。想去哪写哪，也可以只写「睡觉」或「市区咖啡」。</p>`;
+  let last="";
+  days.forEach((d,i)=>{
+    const key=iso(d); const w=weekPlan(key);
+    const r = w.routeId ? routeById(w.routeId) : null;
+    const title = w.title || (r?r.name:"待定");
+    const mn = monthName(d);
+    if(mn!==last){ html += `<div class="month">${mn}</div>`; last=mn; }
+    const st = S.completed[key] ? "done" : (w.routeId||w.title ? "badge" : "wait");
+    const stText = S.completed[key] ? "完成" : (w.routeId||w.title ? "已排" : "自由");
+    html += `<div class="card week" onclick="openWeek('${key}')">
+      <div class="left"><b>第 ${String(i+1).padStart(2,"0")} 周 · ${fmt(d)}</b>
+        <div class="muted">${title}${w.note?" · "+w.note:""}</div></div>
+      <span class="${st==="done"?"badge done":st==="wait"?"badge wait":"badge"}">${stText}</span>
+    </div>`;
+  });
+  document.getElementById("weeks").innerHTML = html;
+}
+
+function renderCharm(){
+  const notes = [
+    {name:"出发前", items:[
+      ["电量","导航预估到达后仍留 20% 以上。远途如舟山、宜兴，出发尽量 80%+。"],
+      ["超充备份","去程或返程至少一个超充加入导航。山里桩少，上山前在县城充满。"],
+      ["卡片钥匙","手机没电也能开门。备用卡放身上，不要只放车里。"],
+      ["睡眠","不够就改近的。辅助驾驶不能当睡觉，也不能当休息。"],
+      ["天气风力","跨海大桥、海边、湿地风大会更耗电，也影响停车和充电口盖。"]
+    ]},
+    {name:"开的时候", items:[
+      ["辅助驾驶","只在路况好的高速用。手不离方向盘，眼睛看路。雨天、施工、进出匝道自己开。"],
+      ["山路","湿滑、会车、弯道都关掉辅助驾驶。下山用动能回收，别猛刹。"],
+      ["疲劳","周一晚出发尤其危险。累了就近找地方睡，别硬赶日出。"],
+      ["开车不拍","要拍就先停稳再拍。中控、手机支架都不要在行驶中操作。"]
+    ]},
+    {name:"充电", items:[
+      ["以车机为准","桩位、功率、排队以导航和现场为准，不要只靠印象。"],
+      ["驻车空调耗电","等日出、补觉都会掉电，隔一会儿看剩余。"],
+      ["充电口","风沙天背风停；走之前确认盖子关好。"],
+      ["近途回家充","崇明、金山、淀山湖这类，不必中途为了充而充。"]
+    ]},
+    {name:"停车和拍照", items:[
+      ["只停正规车位","不要为了出片停弯道、应急车道、崖边、消防通道。"],
+      ["坡道挂 P","山路、民宿门口轮挡更好。"],
+      ["哨兵","下车拍风景时打开。人多的景区注意隐私和距离。"],
+      ["车和人的安全","先停稳，再让人下车入画。风大抓住三脚架和车门。"]
+    ]},
+    {name:"回来", items:[
+      ["预留下班后的电和人","第二天还要上班，不要把电量和精力都耗干。"],
+      ["回家插枪","有条件就当晚充，避免第二天早高峰才发现没电。"],
+      ["酒后不开","绍兴、农家乐这类行程，看酒不喝酒，或留下人代驾。"]
+    ]}
+  ];
+  document.getElementById("charm").innerHTML = `
+    <div class="head"><h2>用车注意事项</h2><span class="muted">给自己看的</span></div>
+    <p class="hint" style="margin-top:-6px">特斯拉跑上海周边一日，把这些过一遍就够。不是卖点，是少出事。</p>
+    ${notes.map((z,zi)=>`
+      <div class="card" data-progress>
+        <div class="shot-head"><b>${z.name}</b></div>
+        <div class="shot-grid">${z.items.map((it,i)=>`
+          <button type="button" class="shot-card ${S.checks["care"+zi+"_"+i]?"on":""}" onclick="flipCheck(this,'care${zi}_${i}')">
+            <span class="tick"></span><b>${it[0]}</b><span class="tip">${it[1]}</span>
+          </button>`).join("")}</div>
+      </div>`).join("")}
+  `;
+}
+
+function go(id, btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const map = {home:0,explore:1,charm:2,detail:1,create:3,ledger:4,weeks:5};
+  document.querySelectorAll(".nav").forEach((n,i)=>n.classList.toggle("active", i===(map[id]??0)));
+  if(id==="home") renderHome();
+  if(id==="explore") renderExplore();
+  if(id==="charm") renderCharm();
+  if(id==="create") renderCreate();
+  if(id==="ledger") renderLedger();
+  if(id==="weeks") renderWeeks();
+  scrollTo(0,0);
+}
+
+document.querySelector(".bottom").addEventListener("click", e=>{
+  const b=e.target.closest(".nav"); if(!b) return;
+  go(b.dataset.page, b);
+});
+
+function setEnergy(k){ S.energy=k; save(); renderHome(); toast("已按「"+k+"」筛选"); }
+function setVibe(arr){ S.vibe=arr; save(); renderExplore(); }
+function toggleVibe(v){
+  S.vibe = S.vibe.includes(v) ? S.vibe.filter(x=>x!==v) : S.vibe.concat(v);
+  save(); renderExplore();
+}
+
+function assignWeek(dateIso, routeId){
+  S.weeks[dateIso] = Object.assign({}, S.weeks[dateIso]||{}, {routeId, title: routeById(routeId).name});
+  save(); toast("已排进 "+dateIso); go("weeks");
+}
+function assignToNext(routeId){ assignWeek(iso(nextTuesdays(1)[0]), routeId); }
+function useInCreate(id){ S.create.routeId=id; save(); go("create"); }
+function markDone(id){
+  const key = iso(nextTuesdays(1)[0]);
+  S.completed[key]=id;
+  S.weeks[key]=Object.assign({}, S.weeks[key]||{}, {routeId:id, title:routeById(id).name});
+  save(); toast("记一次完成"); go("home");
+}
+
+function addExpense(){
+  const amount=Number(document.getElementById("expAmt").value||0);
+  if(!amount){ toast("先写金额"); return; }
+  S.expenses.push({
+    amount, cat:document.getElementById("expCat").value,
+    note:document.getElementById("expNote").value,
+    date: iso(new Date())
+  });
+  save(); toast("已记账"); renderLedger();
+}
+function delExpense(i){ S.expenses.splice(i,1); save(); renderLedger(); }
+
+function openDice(){
+  const pool = suggested().length?suggested():allRoutes();
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  showModal(`
+    <h3>按今天的状态</h3>
+    <p class="small">当前：${S.energy} · ${S.vibe.length?S.vibe.join(" / "):"不限气质"}</p>
+    <div class="dice"><div class="muted">抽到了</div><div class="big">${pick.name}</div>
+      <p class="small">${pick.intro||""}</p></div>
+    <button class="btn block" onclick="openDetail('${pick.id}');hideModal()">就去这儿</button>
+    <button class="btn secondary block" onclick="assignToNext('${pick.id}');hideModal()">排进下一${dayName()}</button>
+    <button class="btn ghost block" onclick="openDice()">换一个</button>
+    <button class="btn ghost block" onclick="hideModal()">关闭</button>
+  `);
+}
+
+function openWeek(key){
+  const w = weekPlan(key);
+  showModal(`
+    <h3>${key} 想去哪</h3>
+    <p class="hint">可以选现成路线，也可以只写一句话，比如「在家睡觉」或「市区美术馆」。</p>
+    <div class="field"><label>一句话计划</label>
+      <input id="weekTitle" value="${(w.title||"").replace(/"/g,"&quot;")}" placeholder="随便写">
+    </div>
+    <div class="field"><label>或选择路线</label>
+      <select id="weekRoute">
+        <option value="">不指定路线</option>
+        ${allRoutes().map(r=>`<option value="${r.id}" ${w.routeId===r.id?"selected":""}>${r.name}</option>`).join("")}
+      </select>
+    </div>
+    <div class="field"><label>备注</label>
+      <input id="weekNote" value="${(w.note||"").replace(/"/g,"&quot;")}" placeholder="和谁、住不住、预算…">
+    </div>
+    <label class="check"><input type="checkbox" id="weekDone" ${S.completed[key]?"checked":""}><span>这周已经完成</span></label>
+    <button class="btn block" onclick="saveWeek('${key}')">保存</button>
+    <button class="btn danger block" onclick="clearWeek('${key}')">清空这周</button>
+    <button class="btn ghost block" onclick="hideModal()">关闭</button>
+  `);
+}
+function saveWeek(key){
+  const title=document.getElementById("weekTitle").value.trim();
+  const routeId=document.getElementById("weekRoute").value;
+  const note=document.getElementById("weekNote").value.trim();
+  S.weeks[key]={title: title || (routeId?routeById(routeId).name:""), routeId, note};
+  if(document.getElementById("weekDone").checked) S.completed[key]=routeId||"free";
+  else delete S.completed[key];
+  save(); hideModal(); renderWeeks(); toast("已保存");
+}
+function clearWeek(key){ delete S.weeks[key]; delete S.completed[key]; save(); hideModal(); renderWeeks(); }
+
+function openRouteEditor(id){
+  const r = id ? (allRoutes().find(x=>x.id===id)||{}) : {};
+  const isNew = !id;
+  showModal(`
+    <h3>${isNew?"添加我的路线":"编辑路线"}</h3>
+    <p class="hint">内置路线也能改。改完只存在你的浏览器里。</p>
+    <div class="field"><label>名称</label><input id="rName" value="${r.name||""}" placeholder="例如 松江 · 广富林"></div>
+    <div class="field"><label>地点</label><input id="rPlace" value="${r.place||""}" placeholder="松江"></div>
+    <div class="field"><label>气质标签，逗号分隔</label><input id="rTags" value="${(r.tags||[]).join(",")}" placeholder="湖景,咖啡,轻松"></div>
+    <div class="row">
+      <div class="field"><label>车程小时</label><input id="rDrive" type="number" step="0.1" value="${r.drive||""}"></div>
+      <div class="field"><label>精力</label>
+        <select id="rEnergy">${["轻松","适中","充实"].map(x=>`<option ${r.energy===x?"selected":""}>${x}</option>`).join("")}</select>
+      </div>
+    </div>
+    <div class="field"><label>介绍</label><textarea id="rIntro" placeholder="为什么值得把一个${dayName()}给它">${r.intro||""}</textarea></div>
+    <div class="field"><label>这一天怎么过（每行：时段,标题,说明）</label>
+      <textarea id="rTime">${(r.timeline||[]).map(x=>x.join(",")).join("\n")}</textarea>
+    </div>
+    <div class="field"><label>想拍的（逗号分隔）</label><input id="rShots" value="${(r.shots||[]).join(",")}"></div>
+    <div class="field"><label>Plan B</label><input id="rB" value="${r.planB||""}"></div>
+    <button class="btn block" onclick="saveRoute('${id||""}')">保存路线</button>
+    <button class="btn ghost block" onclick="hideModal()">关闭</button>
+  `);
+}
+function saveRoute(id){
+  const name=document.getElementById("rName").value.trim();
+  if(!name){ toast("先写名称"); return; }
+  const data = {
+    name, place:document.getElementById("rPlace").value.trim(),
+    tags: document.getElementById("rTags").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+    drive: Number(document.getElementById("rDrive").value||0),
+    energy: document.getElementById("rEnergy").value,
+    intro: document.getElementById("rIntro").value.trim(),
+    timeline: document.getElementById("rTime").value.split("\n").map(l=>l.split(/[,，]/).map(s=>s.trim())).filter(x=>x[0]),
+    shots: document.getElementById("rShots").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+    planB: document.getElementById("rB").value.trim(),
+    custom:true
+  };
+  if(!id || !BUILTIN.some(x=>x.id===id)){
+    const nid = id || ("c_"+Date.now());
+    const idx = S.custom.findIndex(x=>x.id===nid);
+    const row = Object.assign({id:nid, km:"", food:[], coffee:[], packing:[], budget:"按自己的来。", safety:"疲劳不开车。", highlight:""}, data);
+    if(idx>=0) S.custom[idx]=Object.assign(S.custom[idx], row);
+    else S.custom.push(row);
+  }else{
+    S.overrides[id]=Object.assign({}, S.overrides[id]||{}, data, {custom:false});
+  }
+  save(); hideModal(); toast("路线已保存"); go("explore");
+}
+function deleteRoute(id){
+  S.custom = S.custom.filter(x=>x.id!==id);
+  delete S.overrides[id];
+  save(); toast("已删除"); go("explore");
+}
+
+function showModal(html){
+  const m=document.getElementById("modal");
+  m.className="modal show";
+  m.innerHTML = `<div class="sheet">${html}</div>`;
+  m.onclick = e => { if(e.target===m) hideModal(); };
+}
+function hideModal(){ const m=document.getElementById("modal"); m.className="modal"; m.innerHTML=""; }
+
+function exportData(){
+  copyText(JSON.stringify(S, null, 2));
+  toast("已复制全部数据，可发给自己备份");
+}
+function importData(){
+  showModal(`
+    <h3>导入数据</h3>
+    <p class="hint">把以前导出的 JSON 贴进来。会覆盖当前浏览器里的记录。</p>
+    <textarea id="importBox" placeholder="{ ... }"></textarea>
+    <button class="btn block" onclick="applyImport()">确认导入</button>
+    <button class="btn ghost block" onclick="hideModal()">关闭</button>
+  `);
+}
+function applyImport(){
+  try{
+    const raw = JSON.parse(document.getElementById("importBox").value||"{}");
+    S = Object.assign(defaultState(), raw, {
+      custom: raw.custom||[], hidden: raw.hidden||[], overrides: raw.overrides||{},
+      checks: raw.checks||{}, weeks: raw.weeks||{}, expenses: raw.expenses||[],
+      journal: raw.journal||{}, completed: raw.completed||{}, vibe: raw.vibe||[],
+      create: Object.assign({routeId:"mamu", tone:"heal"}, raw.create||{})
+    });
+    save(); hideModal(); renderHero(); go("home"); toast("已导入");
+  }catch(e){ toast("格式不对，没有改动"); }
+}
+function resetAll(){
+  if(confirm("清空本地记录？内置路线还在。")){ S=defaultState(); save(); location.reload(); }
+}
+
+try {
+  renderHero();
+  go("home");
+} catch (err) {
+  document.getElementById("home").innerHTML = `<div class="card"><b>页面加载出错</b><p class="small">请把这个文件关掉再重新打开一次。如果还是空白，告诉我。</p></div>`;
+  document.getElementById("home").classList.add("active");
+}
+</script>
+</body>
+</html>
