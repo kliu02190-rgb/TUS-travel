@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d292d">
+<title>周二逃离计划 V2.0</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#102d31;--muted:#748386;--green:#28675c;--soft:#e3efeb;--dark:#0d292d;--gold:#b88948;--line:#e7edeb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:92px}
+.hero{padding:42px 20px 24px;background:linear-gradient(145deg,#09262b,#28675c);color:#fff;border-radius:0 0 30px 30px}.ey{font-size:11px;letter-spacing:2px;opacity:.7}.hero h1{font-size:30px;margin:7px 0}.hero p{font-size:13px;line-height:1.7;opacity:.82}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{padding:7px 10px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff24;font-size:11px}.content{padding:16px}.page{display:none}.page.active{display:block}.section{margin:17px 0}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.head h2{font-size:18px;margin:0}.muted{font-size:11px;color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 5px 20px #102d3108}.route{cursor:pointer}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:var(--soft);color:var(--green);font-size:10px;margin-right:5px}.route h3{font-size:19px;margin:11px 0 5px}.route p,.small{font-size:12px;line-height:1.7;color:var(--muted)}.meta{display:flex;gap:7px;flex-wrap:wrap}.meta span{padding:7px 9px;background:#f5f7f6;border-radius:9px;font-size:11px}.btn{border:0;background:var(--dark);color:#fff;padding:10px 13px;border-radius:12px;font-weight:700;font-size:12px}.btn.secondary{background:var(--soft);color:var(--green)}.btn.gold{background:var(--gold)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}.timeline{border-left:2px solid #dbe9e5;margin:14px 0 0 7px;padding-left:18px}.time{position:relative;margin-bottom:20px}.time:before{content:"";position:absolute;left:-25px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #e5f0ed}.time b{font-size:12px}.time p{font-size:12px;color:var(--muted);line-height:1.6;margin:5px 0}.check{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.check:last-child{border:0}.check input{accent-color:var(--green)}.bar{height:8px;background:#edf1ef;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.tabs button{white-space:nowrap}.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(15px);border-top:1px solid var(--line)}.nav{background:none!important;color:#718083!important;padding:4px;font-size:10px!important}.nav span{display:block;font-size:19px;margin-bottom:2px}.nav.active{color:var(--green)!important;font-weight:800}.detailTop{display:flex;align-items:center;gap:8px;margin-bottom:12px}.back{background:var(--soft);color:var(--green)}textarea,input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:12px/1.6 inherit;background:#fafcfa}textarea{min-height:160px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.progress{font-size:11px;color:var(--muted);margin-top:7px}.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#102d31;color:#fff;padding:9px 14px;border-radius:99px;font-size:11px;display:none;z-index:30}.toast.show{display:block}.month{font-size:12px;font-weight:800;margin:13px 0 8px;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+<div class="ey">TUESDAY ESCAPE · V2.0</div>
+<h1>周二逃离计划</h1>
+<p>每周只休一天，也可以认真去看看世界。<br>周一晚出发 · 周二自然风景 · 小众咖啡 · 真实花费 · 小红书创作。</p>
+<div class="chips"><span class="chip">🚗 自驾</span><span class="chip">🌿 自然</span><span class="chip">☕ 咖啡</span><span class="chip">📷 出片</span><span class="chip">💰 ¥500目标</span></div>
+</header>
+
+<main class="content">
+<section id="home" class="page active">
+<div class="section">
+<div class="head"><h2>我的旅行数据</h2><span class="muted">2026</span></div>
+<div class="grid2">
+<div class="stat"><b id="doneCount">0</b><span>已完成周二逃离</span></div>
+<div class="stat"><b id="spent">¥0</b><span>累计旅行花费</span></div>
+</div>
+</div>
+<div class="section">
+<div class="head"><h2>下一站</h2><span class="muted">VOL.001</span></div>
+<div class="card route" onclick="detail('mamu')"><span class="tag">海岛</span><span class="tag">日出</span><h3>舟山 · 马目山</h3><p>账号第一期。主线是“周一晚下班出发，只为周二看一场海边日出”。</p><div class="meta"><span>🌊 海景</span><span>📷 出片</span><span>☕ 咖啡</span><span>🚗 自驾</span></div></div>
+</div>
+<div class="section">
+<div class="head"><h2>三期路线</h2><span class="muted">打开查看</span></div>
+<div class="card route" onclick="detail('mamu')"><span class="tag">01</span>舟山 · 马目山 <span class="muted">海岛日出</span></div>
+<div class="card route" onclick="detail('anji')"><span class="tag">02</span>安吉 · 竹海 <span class="muted">山林疗愈</span></div>
+<div class="card route" onclick="detail('xishan')"><span class="tag">03</span>苏州 · 西山岛 <span class="muted">太湖日落</span></div>
+</div>
+</section>
+
+<section id="routes" class="page">
+<div class="head"><h2>路线详情</h2><span class="muted">可打卡</span></div>
+<div id="routeDetail"></div>
+</section>
+
+<section id="create" class="page">
+<div class="head"><h2>小红书创作中心</h2><span class="muted">一键复制</span></div>
+<div class="tabs"><button class="btn secondary" onclick="setTemplate('mamu')">马目山</button><button class="btn secondary" onclick="setTemplate('anji')">安吉</button><button class="btn secondary" onclick="setTemplate('xishan')">西山岛</button></div>
+<div class="card"><b>标题</b><textarea id="title"></textarea><button class="btn copy" onclick="copy('title')">复制标题</button></div>
+<div class="card"><b>正文</b><textarea id="post"></textarea><button class="btn copy" onclick="copy('post')">复制正文</button></div>
+<div class="card"><b>固定拍摄清单</b><div id="shots"></div></div>
+</section>
+
+<section id="stats" class="page">
+<div class="head"><h2>旅行账本</h2><span class="muted">自动保存</span></div>
+<div class="card">
+<b>本期实际花费</b>
+<div class="row" style="margin-top:10px"><input id="cost" type="number" placeholder="输入金额"><button class="btn" onclick="saveCost()">保存</button></div>
+<div class="progress">预算目标 ¥500</div><div class="bar"><i id="bar" style="width:0%"></i></div>
+</div>
+<div class="card"><b>账号成长目标</b><div class="check"><input type="checkbox" data-key="account1">完成3期</div><div class="check"><input type="checkbox" data-key="account2">发布第一篇小红书</div><div class="check"><input type="checkbox" data-key="account3">建立路线库</div><div class="check"><input type="checkbox" data-key="account4">完成10次周二逃离</div></div>
+</section>
+
+<section id="plan" class="page">
+<div class="head"><h2>52周路线库</h2><span class="muted">持续填充</span></div>
+<div id="weeks"></div>
+</section>
+</main>
+
+<nav class="bottom">
+<button class="nav active" onclick="page('home',this)"><span>⌂</span>首页</button>
+<button class="nav" onclick="page('routes',this);detail('mamu')"><span>🗺️</span>路线</button>
+<button class="nav" onclick="page('create',this);setTemplate('mamu')"><span>✎</span>创作</button>
+<button class="nav" onclick="page('stats',this)"><span>¥</span>账本</button>
+<button class="nav" onclick="page('plan',this);renderWeeks()"><span>☷</span>52周</button>
+</nav>
+<div id="toast" class="toast">已复制</div>
+</div>
+
+<script>
+const routes={
+mamu:{name:"舟山 · 马目山",tags:["VOL.001","海岛","日出"],intro:"第一期做成账号开篇：周一晚下班出发，周二把时间交给海、山路和咖啡。出发前务必核实当日天气、道路、停车、露营及开放信息。",budget:"目标 ¥500。把交通、停车、餐饮、咖啡和临时支出全部记下来，形成账号最重要的“真实花费”栏目。",timeline:[["周一晚","下班后出发","先确认精神状态和天气；疲劳时不要硬赶。"],["清晨","抵达马目山周边","按当天日出时间倒推，预留停车和步行时间。"],["日出前后","核心拍摄","车＋海＋人物背影＋环境声，先视频后照片。"],["上午","慢逛海岸/山路","不追求打卡数量，重点拍氛围。"],["下午","小众咖啡","提前核实营业时间，优先景观位。"],["傍晚","返程","记录最后一组夕阳和车灯素材。"]],shots:["夜间出发","导航/车内","看到海的第一视角","马目山大景","人物＋海景","咖啡馆环境","返程夕阳"]},
+anji:{name:"安吉 · 竹海慢游",tags:["VOL.002","竹海","疗愈"],intro:"第二期把节奏放慢：竹海、山林、溪水和一间山野咖啡馆。",budget:"目标 ¥500。午餐简单一点，把预算留给下午咖啡和体验。",timeline:[["周一晚","上海出发","根据状态安排休息，安全优先。"],["上午","竹海轻徒步","拍竹林光影、脚步、风吹竹叶。"],["中午","当地简餐","记录真实价格。"],["下午","山野咖啡","重点拍窗景和环境。"],["傍晚","返程","拍离开山里的最后镜头。"]],shots:["竹林光影","山路行车","溪水","脚步","咖啡窗景","人物背影","返程"]},
+xishan:{name:"苏州 · 西山岛",tags:["VOL.003","太湖","日落"],intro:"第三期建立账号的固定视觉：环岛公路＋太湖＋湖边咖啡＋日落。",budget:"目标 ¥500。停车、午餐、咖啡和交通全部记录，形成可复用模板。",timeline:[["周一晚","上海出发","合理安排休息。"],["上午","西山岛慢逛","村落、湖岸、公路都可拍。"],["中午","本地午餐","简单吃。"],["下午","湖边咖啡","人物＋湖景。"],["日落前","提前到机位","完整记录日落。"],["日落后","返程","拍车灯和夜景。"]],shots:["环岛公路","太湖远景","村落","咖啡馆","人物","日落","夜景"]}
+};
+const templates={
+mamu:["周二逃离上海 Vol.001｜周一晚出发，只为周二这一场海边日出🌅","📍舟山·马目山\\n🚗 上海自驾\\n💰 目标预算：¥500以内\\n🌊 海景 / 山路 / 日出 / 咖啡\\n\\n只有一天假，也可以认真去看看海。\\n周一晚上下班直接出发，把周二留给自己。\\n\\n路线：上海 → 舟山 → 马目山 → 海边/山景 → 小众咖啡 → 返程\\n\\n这次最喜欢的不是打卡了多少地方，而是短暂离开城市的那几个小时。\\n\\n#周二逃离上海 #舟山旅行 #马目山 #上海周边自驾 #小众旅行"],
+anji:["周二逃离上海 Vol.002｜钻进安吉竹海，给自己一天疗愈时间🌿","📍安吉·竹海\\n🚗 上海自驾\\n💰 目标预算：¥500以内\\n🌿 竹海 / 山林 / 咖啡\\n\\n如果只有一天假，就去山里。\\n竹林、溪水、一杯咖啡，刚好把城市的声音关掉。\\n\\n#周二逃离上海 #安吉旅行 #竹海 #山野咖啡 #上海周边"],
+xishan:["周二逃离上海 Vol.003｜开车去太湖边，看一场完整日落🌅","📍苏州·西山岛\\n🚗 上海自驾\\n💰 目标预算：¥500以内\\n🌊 太湖 / 环岛 / 咖啡 / 日落\\n\\n不用请假去很远。\\n一个周二，开车去湖边，把日落看完，再回上海。\\n\\n#周二逃离上海 #苏州西山岛 #太湖日落 #自驾游 #小众咖啡馆"]
+};
+function page(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');scrollTo(0,0)}
+function detail(k){page('routes',document.querySelectorAll('.nav')[1]);const r=routes[k];document.getElementById('routeDetail').innerHTML=`<div class="detailTop"><button class="btn back" onclick="page('home',document.querySelector('.nav'))">←</button><b>${r.name}</b></div><div class="card"><span class="tag">${r.tags[0]}</span><span class="tag">${r.tags[1]}</span><span class="tag">${r.tags[2]}</span><p class="small">${r.intro}</p></div><div class="card"><b>时间轴</b><div class="timeline">${r.timeline.map(x=>`<div class="time"><b>${x[0]} · ${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div></div><div class="card"><b>现场拍摄</b>${r.shots.map((x,i)=>`<div class="check"><input type="checkbox" data-key="${k}_shot${i}"><span>${x}</span></div>`).join('')}</div><div class="card"><b>预算</b><p class="small">${r.budget}</p></div><button class="btn gold" onclick="setTemplate('${k}')">去创作中心</button>`;loadChecks()}
+function setTemplate(k){page('create',document.querySelectorAll('.nav')[2]);document.getElementById('title').value=templates[k][0];document.getElementById('post').value=templates[k][1];document.getElementById('shots').innerHTML=routes[k].shots.map((x,i)=>`<div class="check"><input type="checkbox" data-key="${k}_create${i}"><span>${x}</span></div>`).join('');loadChecks()}
+function copy(id){navigator.clipboard?.writeText(document.getElementById(id).value);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1300)}
+function saveCost(){let v=Number(document.getElementById('cost').value||0);localStorage.setItem('cost',v);renderCost();const t=document.getElementById('toast');t.textContent='已保存';t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent='已复制'},1000)}
+function renderCost(){let v=Number(localStorage.getItem('cost')||0);document.getElementById('spent').textContent='¥'+v;document.getElementById('bar').style.width=Math.min(v/500*100,100)+'%';document.getElementById('cost').value=v||''}
+function loadChecks(){document.querySelectorAll('input[type=checkbox]').forEach(x=>{if(x.dataset.key){x.checked=localStorage.getItem(x.dataset.key)==='1';x.onchange=()=>localStorage.setItem(x.dataset.key,x.checked?'1':'0')}})}
+function renderWeeks(){const names=["舟山·马目山","安吉·竹海","苏州·西山岛"];let s='';for(let i=1;i<=52;i++){let n=names[i-1]||"待规划目的地";s+=`<div class="month">${i<=4?'8月':i<=8?'9月':i<=12?'10月':'后续'}</div><div class="card"><b>Week ${String(i).padStart(2,'0')}</b>　${n} <span class="muted">${i<=3?'已规划':'待规划'}</span></div>`}document.getElementById('weeks').innerHTML=s}
+renderCost();renderWeeks();loadChecks();
+</script>
+</body>
+</html>
